@@ -71,6 +71,10 @@ class Settings(BaseSettings):
     frontend_origin: str = Field(default="http://localhost:5173", alias="FRONTEND_ORIGIN")
     # single-container deployments: folder with the built dashboard, served by the API (empty = off)
     static_dir: str = Field(default="", alias="STATIC_DIR")
+    # Off by default. The online snapshot on free 512 MB hosting: the API serves the seed data as-is, with
+    # no live worker, no transformer models, no embedder (keyword search only) and no watchlist back-fill.
+    # Everything shown was produced by the full pipeline; the full live app is docker-compose.yml.
+    lite_mode: bool = Field(default=False, alias="LITE_MODE")
 
     @property
     def end_date(self) -> dt.date:

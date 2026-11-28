@@ -1,0 +1,72 @@
+{
+  "title": "News Impact Analyzer: product walkthrough",
+  "scenes": [
+    {
+      "id": "intro",
+      "path": "/",
+      "say": "This is News Impact Analyzer. Every day, thousands of company filings, news articles and regulator updates come out in India, and no investor can read them all. This platform reads them for you. It finds which companies and sectors each piece of news is about, whether the news is good or bad for them, and, most importantly, how stocks actually moved after similar news in the past."
+    },
+    {
+      "id": "pulse-feed",
+      "path": "/",
+      "action": "scroll:560",
+      "say": "This is the News Pulse home page. Each card is one story, not one document. A company's filing and the news articles about it are grouped together, so the same event is never counted twice. On each card you can see the companies affected, how central each one is to the story, its latest price, the tone of the news, and the impact score: the model's estimate of how likely an unusually large price move is."
+    },
+    {
+      "id": "pulse-rail",
+      "path": "/",
+      "action": "scroll:0",
+      "say": "Along the top, the index tape shows the market at the last close. On the right, you can see the most affected stocks this week, the overall mood of the news, and which sectors are in focus. Everything here is clickable and filters the feed."
+    },
+    {
+      "id": "stock",
+      "path": "/stocks/ICICIBANK",
+      "say": "Clicking a company opens its page. The chart shows the price, with markers for each news event, so you can see what happened to the stock right after each announcement. Below it, every story about the company is listed with the measured reaction."
+    },
+    {
+      "id": "studies",
+      "path": "/studies",
+      "say": "This is the heart of the project: event studies. For every past story, we measure the abnormal return. That is the part of the stock's move that the overall market does not explain. Averaged over hundreds of stories, the pattern becomes clear. Order wins, for example, lift stocks by about nine-tenths of a percent over two days, measured across more than nine hundred cases. Every number shows how many cases it is based on, and a range that tells you how sure we can be."
+    },
+    {
+      "id": "studies-sue",
+      "path": "/studies?event_type=results&split=sue",
+      "say": "For quarterly results, we compare each company's earnings with its own past trend. When results miss, the stock falls about two percent on average. When they beat, it rises a little over one percent. This history is exactly what the alerts are built on."
+    },
+    {
+      "id": "alerts",
+      "path": "/alerts",
+      "say": "The alerts page shows news about the stocks and sectors on your watchlists. Each alert has a relevance score, which says how central the company is to the story, and a confidence score, which says how strong the evidence is. You also see the tone of the news, and a direction signal. When the evidence does not support a direction, the platform says no edge instead of guessing, just as professional news-analytics products do."
+    },
+    {
+      "id": "alert-detail",
+      "path": "alert-detail",
+      "say": "Opening an alert explains why it was raised. It shows what happened after similar past stories: how many there were, the typical move, and how often the stock went up. All the numbers are inserted by code from the database. The AI only writes the wording, so it can never make up a figure."
+    },
+    {
+      "id": "watchlists",
+      "path": "/watchlists",
+      "say": "Watchlists decide which alerts you get. Add stocks or whole sectors, and choose how relevant and how well supported a story must be. Alerts can also be pushed to another app, such as a trading app, through signed webhooks."
+    },
+    {
+      "id": "search",
+      "path": "/search?q=credit%20rating%20downgrade",
+      "say": "Search covers every filing, article and regulator release. Keyword search finds your exact words, semantic search finds the same meaning in other words, and hybrid combines both. Results come newest first, and filters narrow them by company, sector, event type or tone."
+    },
+    {
+      "id": "model",
+      "path": "/model",
+      "say": "The Model and data page shows how well each part works, measured on labelled test sets and on a time-based split, so the model is always tested on a period it never saw. The impact model beats simple baselines, modestly, which is realistic for stock markets. The limitations are listed openly."
+    },
+    {
+      "id": "glossary",
+      "path": "/glossary",
+      "say": "Finally, the platform is built for everyone, not only finance experts. Any underlined term links to this help page, which explains every concept in plain language."
+    },
+    {
+      "id": "outro",
+      "path": "/",
+      "say": "Behind the dashboard is a documented API, so this engine can be plugged into a broker's app, and a background worker that checks for new filings every five minutes and updates prices every evening. That is News Impact Analyzer: news, measured against the market."
+    }
+  ]
+}

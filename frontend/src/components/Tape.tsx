@@ -43,7 +43,8 @@ export function HeadlineTicker() {
 export function IndexTape() {
   const ov = useOverview(7);
   const health = useHealth();
-  const stalled = health.data?.status === "degraded";
+  const lite = health.data?.lite_mode ?? false;      // online snapshot: no live worker by design
+  const stalled = !lite && health.data?.status === "degraded";
   const idx = ov.data?.indices ?? [];
   if (!idx.length) return <div className="h-11 border-b border-line bg-surface" />;
   return (
@@ -66,8 +67,10 @@ export function IndexTape() {
       </div>
       <div className="mx-auto flex max-w-app flex-wrap items-center justify-between gap-2 border-t border-wash px-4 py-1 text-[11px] text-muted">
         <span>
-          <span className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${stalled ? "bg-warn" : "bg-up"}`} aria-hidden="true" />
-          {stalled ? (
+          <span className={`mr-1.5 inline-block h-1.5 w-1.5 rounded-full align-middle ${stalled || lite ? "bg-warn" : "bg-up"}`} aria-hidden="true" />
+          {lite ? (
+            <span className="font-medium text-ink">Online snapshot: filings, news and prices as of the dates shown</span>
+          ) : stalled ? (
             <span className="font-medium text-warn" title="No successful live cycle in the last 26 hours: start the worker (python -m worker, or the worker container)">
               Live updates paused: the worker has not run recently
             </span>
@@ -82,7 +85,8 @@ export function IndexTape() {
             </>
           )}
           {" "}· <span className="font-medium text-ink">Prices: end-of-day</span>, last session{" "}
-          <span className="num text-ink">{fmtDate(ov.data?.as_of)}</span>, updated daily after 19:30 IST (NSE bhavcopy)
+          <span className="num text-ink">{fmtDate(ov.data?.as_of)}</span>
+          {lite ? " (NSE bhavcopy)" : ", updated daily after 19:30 IST (NSE bhavcopy)"}
         </span>
         <span>Sources: NSE · BSE · RBI · news RSS</span>
       </div>

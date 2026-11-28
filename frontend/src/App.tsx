@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { NavLink, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import { useHealth } from "./api/hooks";
+import { fmtDate } from "./lib/format";
 import { AlertDetailPage } from "./features/alerts/AlertDetailPage";
 import { AlertsPage } from "./features/alerts/AlertsPage";
 import { EventPage } from "./features/stories/EventPage";
@@ -96,8 +97,35 @@ function StatusBar() {
       <span>
         LLM: <span className="num text-ink">{h.data.llm_mode}</span>
       </span>
-      {fallback && <span title="Trained models not installed; event types and sentiment come from rules and the LLM">models: rules + LLM fallback</span>}
-      {h.data.status === "degraded" && <span className="text-warn">live worker has not run in the last 26 h</span>}
+      {h.data.lite_mode ? (
+        <span>online snapshot (data produced by the full pipeline; no live worker on this host)</span>
+      ) : (
+        <>
+          {fallback && <span title="Trained models not installed; event types and sentiment come from rules and the LLM">models: rules + LLM fallback</span>}
+          {h.data.status === "degraded" && <span className="text-warn">live worker has not run in the last 26 h</span>}
+        </>
+      )}
+    </div>
+  );
+}
+
+const REPO_URL = "https://github.com/krshailendra/AI-Based-News-Sentiment-and-Stock-Impact-Analyzer-";
+
+/** Shown only on the online snapshot (free 512 MB hosting), never on a full install. */
+function LiteNotice() {
+  const h = useHealth();
+  if (!h.data?.lite_mode) return null;
+  const upTo = h.data.data_range?.documents_to;
+  return (
+    <div className="border-b border-warn/30 bg-warn-soft px-4 py-1.5 text-center text-xs text-ink">
+      <b>Online snapshot</b>
+      {typeof upTo === "string" && <> of data up to <span className="num">{fmtDate(upTo)}</span></>}, on free hosting: every
+      story, alert and study here was produced by the full pipeline and trained models, but this copy does not fetch new
+      filings, and search is keyword-only. The live version runs with Docker:{" "}
+      <a href={`${REPO_URL}#run-it-on-your-machine`} target="_blank" rel="noreferrer noopener" className="font-medium underline">
+        setup in the README
+      </a>
+      .
     </div>
   );
 }
@@ -148,6 +176,7 @@ export function App() {
           </div>
         </div>
       </header>
+      <LiteNotice />
       <IndexTape />
       <main id="main" className="mx-auto max-w-app px-4 py-6">
         <ErrorBoundary resetKey={pathname}>

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { useFeed, useOverview } from "../../api/hooks";
+import { useFeed, useHealth, useOverview } from "../../api/hooks";
 import type { Overview } from "../../api/schemas";
 import { LiveDot } from "../../components/Market";
 import { EmptyState, ErrorState, Skeleton } from "../../components/States";
@@ -113,11 +113,13 @@ export function PulsePage() {
   const items = feed.data?.pages.flatMap((p) => p.items) ?? [];
   const total = feed.data?.pages[0]?.total ?? 0;
 
+  const lite = useHealth().data?.lite_mode ?? false;     // online snapshot: no live updates there
+
   return (
     <div>
       <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-strong">Live news &amp; market intelligence</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-strong">{lite ? "News & market intelligence" : "Live news & market intelligence"}</p>
           <h1 className="mt-1 text-[44px] font-bold leading-none tracking-tight text-ink md:text-[56px]">News Pulse</h1>
           <p className="mt-2 max-w-2xl text-md text-muted">
             Exchange filings, news and regulator releases grouped into stories, with the companies they affect, their tone, the impact model's
@@ -132,10 +134,16 @@ export function PulsePage() {
       {ov.data ? <Kpis ov={ov.data} /> : <Skeleton rows={1} height={78} />}
 
       <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] font-semibold uppercase tracking-[0.12em]">
-        <span className="flex items-center gap-1.5 text-down">
-          <LiveDot /> Live
-        </span>
-        <span className="text-brand-strong">· 60 s refresh</span>
+        {lite ? (
+          <span className="text-brand-strong">Snapshot</span>
+        ) : (
+          <>
+            <span className="flex items-center gap-1.5 text-down">
+              <LiveDot /> Live
+            </span>
+            <span className="text-brand-strong">· 60 s refresh</span>
+          </>
+        )}
         <span className="font-normal normal-case tracking-normal text-muted">
           {fmtInt(total)} stories match · updated {feed.dataUpdatedAt ? fmtTime(new Date(feed.dataUpdatedAt).toISOString()) : "–"} IST
           {feed.isFetching && " · refreshing…"}

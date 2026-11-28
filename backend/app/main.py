@@ -47,8 +47,9 @@ async def _lifespan(_app: FastAPI):  # noqa: ANN202
         except Exception as exc:  # noqa: BLE001 - back-fill loads it on demand instead
             log.warning("alert engine not preloaded: %s", exc)
 
-    threading.Thread(target=warm, name="warm-embedder", daemon=True).start()
-    threading.Thread(target=warm_alerts, name="warm-alert-engine", daemon=True).start()
+    if not get_settings().lite_mode:     # the online snapshot loads neither (see LITE_MODE in config.py)
+        threading.Thread(target=warm, name="warm-embedder", daemon=True).start()
+        threading.Thread(target=warm_alerts, name="warm-alert-engine", daemon=True).start()
     yield
 
 

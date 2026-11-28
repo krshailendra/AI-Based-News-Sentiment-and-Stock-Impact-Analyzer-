@@ -291,6 +291,8 @@ class Health(BaseModel):
     jobs: list[JobStatus]
     counts: dict[str, int]
     data_range: dict[str, Any]
+    lite_mode: bool = False          # small-host deployment (README "Live demo"); off everywhere else
+    semantic_search: bool = True     # False: semantic/hybrid search answer with keyword results
 
 
 # -- news pulse (home feed + market overview) ------------------------------------------------------

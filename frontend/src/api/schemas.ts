@@ -264,6 +264,8 @@ export const HealthSchema = z.object({
   ),
   counts: z.record(z.string(), z.number()),
   data_range: z.record(z.string(), z.unknown()),
+  lite_mode: z.boolean().default(false),
+  semantic_search: z.boolean().default(true),
 });
 
 /** One aggregate row: a group (event_type, coverage, sentiment, ...) x metric. */

@@ -197,6 +197,13 @@ def backfill_alerts(symbols: list[str], sectors: list[str], days: int = BACKFILL
 
     if not symbols and not sectors:
         return 0
+    from app.config import get_settings
+
+    if get_settings().lite_mode:
+        # online snapshot: the alert engine does not fit in its memory. Alerts already in the snapshot
+        # still show for any watched stock; new ones are created by the full (Docker) version.
+        log.info("lite snapshot: watchlist back-fill skipped")
+        return 0
     since = now_utc() - dt.timedelta(days=days)
     with session_scope() as s:
         conds = []

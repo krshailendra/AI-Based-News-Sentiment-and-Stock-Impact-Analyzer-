@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { useSearch, useSectors } from "../../api/hooks";
+import { useHealth, useSearch, useSectors } from "../../api/hooks";
 import { Badge, EventTypeBadge, PageTitle, Pager } from "../../components/Bits";
 import { EmptyState, ErrorState, Skeleton } from "../../components/States";
 import { EVENT_TYPES, SENTIMENTS } from "../../lib/enums";
@@ -32,6 +32,9 @@ export function SearchPage() {
   const [f, set] = useUrlState(KEYS);
   const [draft, setDraft] = useState(f.q);
   const sectors = useSectors();
+  // the lite deployment has no embedding model: meaning-based modes are unavailable there
+  const semanticOn = useHealth().data?.semantic_search ?? true;
+  const mode = semanticOn ? f.mode || "hybrid" : "keyword";
   useEffect(() => {
     const t = setTimeout(() => {
       if (draft !== f.q) set({ q: draft, offset: null });
@@ -41,7 +44,7 @@ export function SearchPage() {
   const offset = num(f.offset, 0);
   const q = useSearch({
     q: f.q,
-    mode: f.mode || "hybrid",
+    mode,
     symbol: f.symbol || undefined,
     sector: f.sector || undefined,
     event_type: f.event_type || undefined,
@@ -66,11 +69,23 @@ export function SearchPage() {
           <label htmlFor="q" className="sr-only">Search text</label>
           <input id="q" className="input min-w-[260px] flex-1 !text-base" placeholder="e.g. order win railway, auditor resignation, repo rate" value={draft} onChange={(e) => setDraft(e.target.value)} autoFocus />
           <div role="radiogroup" aria-label="Mode" className="flex gap-1">
-            {["hybrid", "keyword", "semantic"].map((m) => (
-              <button key={m} type="button" role="radio" aria-checked={(f.mode || "hybrid") === m} className={`btn ${(f.mode || "hybrid") === m ? "!border-accent !text-accent" : ""}`} onClick={() => set({ mode: m === "hybrid" ? null : m, offset: null })}>
-                {humanize(m)}
-              </button>
-            ))}
+            {["hybrid", "keyword", "semantic"].map((m) => {
+              const off = !semanticOn && m !== "keyword";
+              return (
+                <button
+                  key={m}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === m}
+                  disabled={off}
+                  title={off ? "Not available on the online snapshot (no embedding model there). Run the full version with Docker." : undefined}
+                  className={`btn ${mode === m ? "!border-accent !text-accent" : ""} ${off ? "cursor-not-allowed opacity-40" : ""}`}
+                  onClick={() => set({ mode: m === "hybrid" ? null : m, offset: null })}
+                >
+                  {humanize(m)}
+                </button>
+              );
+            })}
           </div>
           <div role="radiogroup" aria-label="Order" className="flex gap-1">
             {[

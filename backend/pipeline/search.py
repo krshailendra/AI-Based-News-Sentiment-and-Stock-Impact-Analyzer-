@@ -17,6 +17,7 @@ from sqlalchemy import case, func, select, text
 from app.db import session_scope
 from app.models import Document, DocumentEntity, DocumentSector, EntitySentiment, Event
 from pipeline.nlp.embeddings import EmbeddingStore, embed, fusion_text
+from pipeline.nlp.embeddings import available as embeddings_available
 
 log = logging.getLogger("search")
 RRF_K = 60
@@ -160,6 +161,8 @@ def search(q: str, mode: str = "hybrid", filters: Filters | None = None, limit: 
     neighbours, however weak, and a date sort would otherwise float weak recent ones to the top)."""
     filters = filters or Filters()
     allowed = _allowed(filters)
+    if mode != "keyword" and not embeddings_available():
+        mode = "keyword"            # lite deployment: no embedder; /api/health reports semantic_search=false
     kw = keyword(q, allowed) if mode in ("keyword", "hybrid") else []
     sem: list[tuple[int, float]] = []
     if mode == "semantic":

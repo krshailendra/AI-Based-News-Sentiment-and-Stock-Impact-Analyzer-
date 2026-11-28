@@ -24,6 +24,16 @@ _model = None
 _lock = threading.Lock()
 
 
+def available() -> bool:
+    """False on lite deployments or when sentence-transformers is not installed: new documents then get
+    no vector (story fusion uses only its exact same-company/same-event rule) and search is keyword-only."""
+    from importlib.util import find_spec
+
+    from app.config import get_settings
+
+    return not get_settings().lite_mode and find_spec("sentence_transformers") is not None
+
+
 def _get_model():
     global _model
     with _lock:
@@ -74,7 +84,7 @@ class EmbeddingStore:
 
     def add(self, items: dict[int, str]) -> int:
         todo = self.missing(items)
-        if not todo:
+        if not todo or not available():
             return 0
         ids, texts = list(todo), list(todo.values())
         vecs = embed(texts)

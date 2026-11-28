@@ -45,6 +45,13 @@ class ModelRegistry:
         if name in self._models:
             return self._models[name]
         path = MODELS_DIR / name
+        from app.config import get_settings
+
+        if get_settings().lite_mode:
+            log.warning("model %s not loaded: lite deployment, using rules + LLM fallback", name)
+            self._models[name] = None
+            self._errors[name] = "lite deployment (no transformer models on this server)"
+            return None
         if not (path / "model" / "config.json").exists():
             log.warning("model %s not found at %s: using rules + LLM fallback", name, path)
             self._models[name] = None
@@ -67,7 +74,7 @@ class ModelRegistry:
             self._models[name] = loaded
             log.info("model %s loaded (version %s, temperature %.3f)", name, loaded.version, loaded.temperature)
             return loaded
-        except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
+        except (ImportError, OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
             log.error("model %s failed to load: %s; using fallback", name, exc)
             self._models[name] = None
             self._errors[name] = str(exc)

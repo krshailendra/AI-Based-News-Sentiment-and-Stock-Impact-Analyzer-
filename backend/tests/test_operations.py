@@ -148,3 +148,59 @@ def test_single_container_serves_the_dashboard_without_shadowing_the_api(monkeyp
     finally:
         monkeypatch.delenv("STATIC_DIR")
         config.get_settings.cache_clear()
+
+
+def test_lite_mode_is_off_by_default():
+    assert config.Settings().lite_mode is False
+
+
+@pytest.fixture
+def lite(monkeypatch):
+    monkeypatch.setenv("LITE_MODE", "1")
+    config.get_settings.cache_clear()
+    yield
+    monkeypatch.delenv("LITE_MODE")
+    config.get_settings.cache_clear()
+
+
+def test_lite_mode_uses_the_rules_and_llm_fallback_instead_of_the_trained_models(lite):
+    from pipeline.nlp.models import ModelRegistry
+
+    reg = ModelRegistry()                      # a fresh registry, not the process-wide one
+    assert reg.load("event_classifier") is None
+    assert reg.status()["entity_sentiment"]["fallback"] == "rules + LLM"
+    assert "lite" in reg.status()["entity_sentiment"]["reason"]
+
+
+def test_lite_mode_turns_semantic_search_into_keyword_search(lite, monkeypatch):
+    from pipeline.nlp import embeddings
+
+    assert embeddings.available() is False
+    monkeypatch.setattr(search_engine, "_allowed", lambda f: None)
+    monkeypatch.setattr(search_engine, "keyword", lambda q, allowed: [(7, 1.0, "snip")])
+
+    def must_not_run(q, allowed):
+        raise AssertionError("semantic search must not run in lite mode")
+
+    monkeypatch.setattr(search_engine, "semantic", must_not_run)
+    for mode in ("semantic", "hybrid"):
+        hits, total = search_engine.search("order win", mode)
+        assert total == 1 and hits[0]["document_id"] == 7
+
+
+def test_lite_mode_stores_no_new_vectors(lite, tmp_path):
+    from pipeline.nlp.embeddings import EmbeddingStore
+
+    store = EmbeddingStore(root=tmp_path)
+    assert store.add({1: "TCS bags order"}) == 0 and not store.has(1)
+
+
+
+def test_lite_snapshot_skips_the_watchlist_backfill(lite, monkeypatch):
+    from app.services import accounts
+
+    def must_not_load():
+        raise AssertionError("the alert engine must not load in the online snapshot")
+
+    monkeypatch.setattr(accounts, "warm_engine", must_not_load)
+    assert accounts.backfill_alerts(["TCS"], []) == 0

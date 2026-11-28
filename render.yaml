@@ -1,0 +1,17 @@
+# Render Blueprint for the lite online demo (free tier, 512 MB): Dashboard -> New -> Blueprint -> this repo.
+# The full version is docker-compose.yml (see README "Run it on your machine").
+services:
+  - type: web
+    name: news-impact-analyzer
+    runtime: docker
+    plan: free
+    region: singapore              # closest Render region to India
+    dockerfilePath: ./deploy/render/Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: GROQ_API_KEY          # set in the dashboard; without it the LLM runs in offline mock mode
+        sync: false
+      - key: WEBHOOK_MASTER_KEY
+        generateValue: true

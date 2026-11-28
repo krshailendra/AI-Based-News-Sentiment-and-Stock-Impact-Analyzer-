@@ -10,6 +10,7 @@ from app.config import REPO_ROOT, get_settings
 from app.models import Alert, Document, Event, JobRun, Security, Story
 from app.schemas.api import Health, JobStatus
 from app.timeutil import now_utc
+from pipeline.nlp.embeddings import available as embeddings_available
 
 WORKER_JOBS = ["live-cycle", "google-news-cycle", "webhook-deliveries", "backfill-prices", "build-prices",
                "adjust-prices", "run-study", "backfill-securities", "backfill-announcements"]
@@ -58,4 +59,5 @@ def health(s: Session) -> Health:
     return Health(status="degraded" if degraded else "ok",
                   llm_mode="mock" if get_settings().llm_mock else "live",
                   models=model_status(), jobs=jobs, counts=counts,
-                  data_range={"documents_from": rng[0], "documents_to": rng[1]})
+                  data_range={"documents_from": rng[0], "documents_to": rng[1]},
+                  lite_mode=get_settings().lite_mode, semantic_search=embeddings_available())
