@@ -1,0 +1,23 @@
+# The free Hugging Face Space sleeps after 48 hours without visitors, and a restart reloads the seed.
+# One request a day keeps the live deployment awake and current.
+name: keep-awake
+
+on:
+  schedule:
+    - cron: "17 3 * * *"        # daily, 08:47 IST
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ping the live deployment
+        env:
+          URL: ${{ vars.DEPLOY_URL || 'https://krshailendra-news-impact-analyzer.hf.space' }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS --max-time 60 "$URL/healthz"; then echo; echo "awake"; exit 0; fi
+            echo "not ready yet (attempt $i), retrying in 60 s"; sleep 60
+          done
+          echo "deployment did not answer" >&2; exit 1

@@ -155,6 +155,7 @@ The live demo runs as one Docker container on a free **Hugging Face Space** (2 v
   3. runs the API, which also serves the dashboard (`STATIC_DIR`), so one address serves both.
 - `GROQ_API_KEY` and `WEBHOOK_MASTER_KEY` are Space secrets. Without the Groq key the LLM runs in offline mock mode.
 - The Space's disk is not persistent. After a restart it reloads the seed, and the worker catches up on missed filings and prices.
+- A scheduled GitHub Actions job (`.github/workflows/keep-awake.yml`) calls the Space's `/healthz` once a day, so the free Space never reaches its 48-hour sleep and keeps its live data.
 - To redeploy after pushing to GitHub, use "Factory rebuild" in the Space settings.
 
 To deploy your own copy, create a Docker Space and push the three files in `deploy/huggingface/` to it.
