@@ -1,0 +1,14 @@
+{
+ "event_classifier": {
+  "file": "event_classifier.zip",
+  "bytes": 437789747,
+  "sha256": "f83d2417ed8ad1d50f2ea3b8e3b68293f1feb7e3aae0a0abad57443a02b015e0",
+  "model_version": "event_classifier_v1"
+ },
+ "entity_sentiment": {
+  "file": "entity_sentiment.zip",
+  "bytes": 415387016,
+  "sha256": "6a1ea6c66aed5d1293a3287d6ac805f63625272516702270879e8c6540c94679",
+  "model_version": "entity_sentiment_v1"
+ }
+}

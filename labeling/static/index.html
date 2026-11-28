@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gold labelling · News Impact Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Gold labelling</div>
+    <nav class="tasks" id="tasks" aria-label="Labelling tasks"></nav>
+    <div class="progress" id="progress" aria-live="polite"></div>
+  </header>
+
+  <main class="layout" id="main">
+    <article class="doc" id="doc" aria-labelledby="doc-title">
+      <p class="empty">Loading the queue…</p>
+    </article>
+
+    <aside class="panel" id="panel" aria-label="Your label">
+      <div id="panel-body"></div>
+      <div class="actions">
+        <button type="button" class="primary" id="confirm" disabled>Confirm label <kbd>Enter</kbd></button>
+        <div class="secondary-actions">
+          <button type="button" id="skip">Skip <kbd>S</kbd></button>
+          <button type="button" id="undo">Undo last <kbd>U</kbd></button>
+        </div>
+      </div>
+      <p class="hint">Pick a label with its number key or by clicking. The suggestion comes from the LLM; it is only a starting point. Your decision is the gold label.</p>
+      <p class="status" id="status" role="status"></p>
+    </aside>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

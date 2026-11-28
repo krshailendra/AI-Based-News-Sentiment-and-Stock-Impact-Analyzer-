@@ -1,0 +1,11 @@
+{
+ "task": "relevance",
+ "items": 100,
+ "built_at": "2026-11-27T22:46:14.360694+00:00",
+ "sampling": "30 sector-exposed links + direct links spread across relevance bands; system relevance hidden from the labeller; all test",
+ "seed": 20240101,
+ "split": {
+  "dev": 0,
+  "test": 100
+ }
+}

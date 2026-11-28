@@ -1,0 +1,96 @@
+{
+ "task": "sector",
+ "split": "test",
+ "n": 100,
+ "tag_precision": 0.44,
+ "tag_precision_ci95": [
+  0.34,
+  0.53
+ ],
+ "missed_sectors_reported": 2,
+ "tag_recall_lower_bound": 0.9565,
+ "by_method": {
+  "llm": {
+   "n": 97,
+   "precision": 0.4536
+  },
+  "rule": {
+   "n": 3,
+   "precision": 0.0
+  }
+ },
+ "sentiment": {
+  "method": "sector sentiment (as stored; neutral when none)",
+  "n": 44,
+  "macro_f1": 0.6327,
+  "ci95": [
+   0.484,
+   0.7593
+  ],
+  "accuracy": 0.6364,
+  "per_class": {
+   "negative": {
+    "precision": 0.5,
+    "recall": 1.0,
+    "f1": 0.6667,
+    "n": 8
+   },
+   "neutral": {
+    "precision": 0.7778,
+    "recall": 0.3333,
+    "f1": 0.4667,
+    "n": 21
+   },
+   "positive": {
+    "precision": 0.6842,
+    "recall": 0.8667,
+    "f1": 0.7647,
+    "n": 15
+   }
+  },
+  "by_source": {
+   "google_news": {
+    "n": 4,
+    "macro_f1": 0.5834
+   },
+   "rbi": {
+    "n": 3,
+    "macro_f1": 1.0
+   },
+   "rss": {
+    "n": 37,
+    "macro_f1": 0.59
+   }
+  },
+  "confusion": {
+   "labels": [
+    "negative",
+    "neutral",
+    "positive"
+   ],
+   "matrix": [
+    [
+     8,
+     0,
+     0
+    ],
+    [
+     8,
+     7,
+     6
+    ],
+    [
+     0,
+     2,
+     13
+    ]
+   ]
+  },
+  "n_without_prediction": 2
+ },
+ "generated_at": "2026-11-28T07:10:06+00:00",
+ "annotators": {
+  "llm-annotator (AI annotator)": 100
+ },
+ "gold_note": "Reference labels by an AI annotator (a large language model), blind to the system's predictions, not human-verified. Treat as an independent second opinion, not ground truth; a human spot-check of a sample is recommended."
+}

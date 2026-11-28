@@ -1,0 +1,15 @@
+# Local GPU training environment for notebooks/ (separate from the app's .venv).
+# torch comes from the PyTorch CUDA index; pick the cuXXX that your NVIDIA driver supports
+# (`nvidia-smi` shows "CUDA Version"). cu130 needs a driver that reports CUDA >= 13.0.
+#   python -m venv .venv-train
+#   .venv-train\Scripts\pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cu130
+#   .venv-train\Scripts\pip install -r notebooks/requirements-local.txt
+transformers==5.24.1
+sentencepiece==0.2.3
+protobuf>=4.25
+pandas
+scikit-learn
+numpy
+jupyterlab
+nbconvert
+ipykernel

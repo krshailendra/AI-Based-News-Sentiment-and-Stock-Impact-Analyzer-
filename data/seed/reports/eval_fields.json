@@ -1,0 +1,71 @@
+{
+ "task": "fields",
+ "split": "dev+test (fields are not tuned on)",
+ "n_gold_items": 46,
+ "n_with_system_fields": 31,
+ "per_field": {
+  "counterparty": {
+   "gold_values": 15,
+   "correct": 10,
+   "wrong": 3,
+   "missing": 2,
+   "accuracy": 0.6667
+  },
+  "stake_pct": {
+   "gold_values": 11,
+   "correct": 7,
+   "wrong": 1,
+   "missing": 3,
+   "accuracy": 0.6364
+  },
+  "consideration": {
+   "gold_values": 6,
+   "correct": 5,
+   "wrong": 1,
+   "missing": 0,
+   "accuracy": 0.8333
+  },
+  "counterparty_listed": {
+   "gold_values": 16,
+   "correct": 11,
+   "wrong": 2,
+   "missing": 3,
+   "accuracy": 0.6875
+  },
+  "person": {
+   "gold_values": 13,
+   "correct": 10,
+   "wrong": 1,
+   "missing": 2,
+   "accuracy": 0.7692
+  },
+  "role": {
+   "gold_values": 13,
+   "correct": 13,
+   "wrong": 0,
+   "missing": 0,
+   "accuracy": 1.0
+  },
+  "action": {
+   "gold_values": 13,
+   "correct": 12,
+   "wrong": 1,
+   "missing": 0,
+   "accuracy": 0.9231
+  },
+  "effective_date": {
+   "gold_values": 11,
+   "correct": 8,
+   "wrong": 2,
+   "missing": 1,
+   "accuracy": 0.7273
+  }
+ },
+ "overall_accuracy": 0.7755,
+ "note": "items without extracted text (media headlines) or without a run of extract-fields are not covered; coverage is n_with_system_fields / n_gold_items",
+ "generated_at": "2026-11-28T07:10:26+00:00",
+ "annotators": {
+  "llm-annotator (AI annotator)": 450
+ },
+ "gold_note": "Reference labels by an AI annotator (a large language model), blind to the system's predictions, not human-verified. Treat as an independent second opinion, not ground truth; a human spot-check of a sample is recommended."
+}

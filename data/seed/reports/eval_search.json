@@ -1,0 +1,39 @@
+{
+ "task": "search",
+ "split": "test",
+ "n_queries": 15,
+ "n_judgements": 133,
+ "relevant_judgements": 102,
+ "keyword": {
+  "p_at_5": 0.7067,
+  "mrr": 0.8222,
+  "p_at_5_ci95": [
+   0.5067,
+   0.8933
+  ],
+  "unjudged_in_top5": 0
+ },
+ "semantic": {
+  "p_at_5": 0.5733,
+  "mrr": 0.7222,
+  "p_at_5_ci95": [
+   0.3867,
+   0.7467
+  ],
+  "unjudged_in_top5": 10
+ },
+ "hybrid": {
+  "p_at_5": 0.8133,
+  "mrr": 0.9,
+  "p_at_5_ci95": [
+   0.6533,
+   0.92
+  ],
+  "unjudged_in_top5": 5
+ },
+ "generated_at": "2026-11-28T07:10:25+00:00",
+ "annotators": {
+  "llm-annotator (AI annotator)": 133
+ },
+ "gold_note": "Reference labels by an AI annotator (a large language model), blind to the system's predictions, not human-verified. Treat as an independent second opinion, not ground truth; a human spot-check of a sample is recommended."
+}

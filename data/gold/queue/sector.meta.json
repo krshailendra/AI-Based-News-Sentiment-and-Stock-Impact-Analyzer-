@@ -1,0 +1,11 @@
+{
+ "task": "sector",
+ "items": 100,
+ "built_at": "2026-11-27T22:46:02.093405+00:00",
+ "sampling": "media/regulator (document, sector) tags, equal share per tagging method (rule / llm); all test",
+ "seed": 20240101,
+ "split": {
+  "dev": 0,
+  "test": 100
+ }
+}

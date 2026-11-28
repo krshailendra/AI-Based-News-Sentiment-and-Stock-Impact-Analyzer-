@@ -1,0 +1,11 @@
+{
+ "task": "search",
+ "items": 133,
+ "built_at": "2026-11-27T22:47:25.049228+00:00",
+ "sampling": "15 fixed queries; pooled top 5 of hybrid, keyword and semantic search (shown in random-free pool order); all test",
+ "seed": 20240101,
+ "split": {
+  "dev": 0,
+  "test": 133
+ }
+}

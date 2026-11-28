@@ -1,0 +1,78 @@
+{
+ "version": "impact_v2",
+ "categories": {
+  "event_type": [
+   "acquisition",
+   "auditor_resignation",
+   "board_meeting_notice",
+   "bonus_split",
+   "buyback",
+   "capex_expansion",
+   "credit_rating",
+   "divestment",
+   "dividend",
+   "fundraise",
+   "guidance_update",
+   "insider_trade",
+   "litigation",
+   "management_change",
+   "merger",
+   "operational_disruption",
+   "order_win",
+   "pledge",
+   "regulatory_action",
+   "results",
+   "untyped"
+  ],
+  "sentiment_label": [
+   "negative",
+   "neutral",
+   "positive",
+   "unknown"
+  ],
+  "first_source": [
+   "filing",
+   "media"
+  ],
+  "link_kind": [
+   "direct"
+  ],
+  "sector_group": [
+   "consumer",
+   "energy_utilities",
+   "financials",
+   "healthcare",
+   "industrials",
+   "materials",
+   "real_estate",
+   "tech_telecom"
+  ],
+  "size_bucket": [
+   "large",
+   "mega",
+   "micro",
+   "mid",
+   "small"
+  ]
+ },
+ "features": [
+  "event_type",
+  "sentiment_label",
+  "first_source",
+  "link_kind",
+  "sector_group",
+  "size_bucket",
+  "extraction_confidence",
+  "sentiment_prob",
+  "sentiment_score",
+  "sue",
+  "has_sue",
+  "media_docs_at_first_seen",
+  "relevance",
+  "pre_volatility",
+  "pre_drift",
+  "intraday",
+  "day_of_week",
+  "recent_story_count"
+ ]
+}

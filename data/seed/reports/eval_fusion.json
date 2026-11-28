@@ -1,0 +1,52 @@
+{
+ "task": "fusion",
+ "dev": {
+  "n": 109,
+  "best_threshold_by_f1": 0.73,
+  "best": {
+   "precision": 0.5556,
+   "recall": 0.7143,
+   "f1": 0.625,
+   "tp": "20",
+   "fp": "16",
+   "fn": 8
+  },
+  "configured": 0.73
+ },
+ "test": {
+  "n": 91,
+  "positives": 22,
+  "system": {
+   "precision": 0.56,
+   "recall": 0.6364,
+   "f1": 0.5957,
+   "tp": 14,
+   "fp": 11,
+   "fn": 8
+  },
+  "cosine_at_configured_threshold": {
+   "threshold": 0.73,
+   "precision": 0.4375,
+   "recall": 0.6364,
+   "f1": 0.5185,
+   "tp": 14,
+   "fp": 18,
+   "fn": 8
+  },
+  "cosine_at_dev_best_threshold": {
+   "threshold": 0.73,
+   "precision": 0.4375,
+   "recall": 0.6364,
+   "f1": 0.5185,
+   "tp": "14",
+   "fp": "18",
+   "fn": 8
+  }
+ },
+ "note": "pairs were sampled near the threshold (similarity 0.45-0.88), so P/R describe the hard cases, not all pairs",
+ "generated_at": "2026-11-28T07:10:07+00:00",
+ "annotators": {
+  "llm-annotator (AI annotator)": 200
+ },
+ "gold_note": "Reference labels by an AI annotator (a large language model), blind to the system's predictions, not human-verified. Treat as an independent second opinion, not ground truth; a human spot-check of a sample is recommended."
+}

@@ -1,0 +1,50 @@
+{
+ "task": "entities",
+ "split": "test",
+ "n_docs": 200,
+ "n_gold_mentions": 215,
+ "n_predicted": 236,
+ "micro_precision": 0.7881,
+ "micro_recall": 0.8651,
+ "micro_f1": 0.8248,
+ "precision_ci95": [
+  0.7407,
+  0.834
+ ],
+ "recall_ci95": [
+  0.8169,
+  0.9066
+ ],
+ "by_source": {
+  "google_news": {
+   "n_docs": 53,
+   "precision": 0.8072,
+   "recall": 0.8171,
+   "f1": 0.8121
+  },
+  "nse_announcement": {
+   "n_docs": 100,
+   "precision": 0.7557,
+   "recall": 0.9167,
+   "f1": 0.8285
+  },
+  "rbi": {
+   "n_docs": 8,
+   "precision": 0.0,
+   "recall": NaN,
+   "f1": NaN
+  },
+  "rss": {
+   "n_docs": 39,
+   "precision": 0.9524,
+   "recall": 0.8,
+   "f1": 0.8696
+  }
+ },
+ "unit": "unique listed company per document",
+ "generated_at": "2026-11-28T07:10:06+00:00",
+ "annotators": {
+  "llm-annotator (AI annotator)": 200
+ },
+ "gold_note": "Reference labels by an AI annotator (a large language model), blind to the system's predictions, not human-verified. Treat as an independent second opinion, not ground truth; a human spot-check of a sample is recommended."
+}

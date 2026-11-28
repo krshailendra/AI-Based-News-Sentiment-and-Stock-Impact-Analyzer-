@@ -1,0 +1,11 @@
+{
+ "task": "fusion",
+ "items": 200,
+ "built_at": "2026-11-27T22:47:50.783792+00:00",
+ "sampling": "pairs sharing a company within \u00b148 h since 2025-06-01, equal draws from similarity bands 0.45-0.88, half involving media; 50/50 dev/test",
+ "seed": 20240101,
+ "split": {
+  "dev": 109,
+  "test": 91
+ }
+}

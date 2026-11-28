@@ -1,0 +1,11 @@
+{
+ "task": "entities",
+ "items": 200,
+ "built_at": "2026-11-27T22:47:35.528536+00:00",
+ "sampling": "100 media/regulator items + filings naming another company + random non-routine filings; all test (nothing is tuned on it)",
+ "seed": 20240101,
+ "split": {
+  "dev": 0,
+  "test": 200
+ }
+}

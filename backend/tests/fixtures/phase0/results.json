@@ -1,0 +1,93 @@
+[
+  {
+    "source": "Nifty 500 constituents (industry)",
+    "status": "works",
+    "detail": "~502 rows, hdr: Company Name,Industry,Symbol,Series,ISIN Code",
+    "saved": "ind_nifty500list.csv (32761 bytes)",
+    "url": "https://niftyindices.com/IndexConstituent/ind_nifty500list.csv"
+  },
+  {
+    "source": "BSE announcements API",
+    "status": "blocked",
+    "detail": "HTTP 403",
+    "saved": null,
+    "url": "https://api.bseindia.com/BseIndiaAPI/api/AnnSubCategoryGetData/w?pageno=1&strCat=-1&strPrevDate=20261124&strScrip=&strSearch=P&strToDate=20261127&strType=C"
+  },
+  {
+    "source": "GDELT DOC 2.0",
+    "status": "info",
+    "detail": "HTTP 429; first200=b'Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the'",
+    "saved": null,
+    "url": "https://api.gdeltproject.org/api/v2/doc/doc?query=%22Reliance%20Industries%22&mode=ArtList&format=json&maxrecords=10&timespan=7d&sourcecountry=IN"
+  },
+  {
+    "source": "RSS: ET Markets",
+    "status": "works",
+    "detail": "HTTP 200, ~50 items",
+    "saved": "et_markets.xml (20000 bytes)",
+    "url": "https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms"
+  },
+  {
+    "source": "RSS: Moneycontrol business",
+    "status": "works",
+    "detail": "HTTP 200, ~15 items",
+    "saved": "moneycontrol_business.xml (16296 bytes)",
+    "url": "https://www.moneycontrol.com/rss/business.xml"
+  },
+  {
+    "source": "RSS: Livemint markets",
+    "status": "works",
+    "detail": "HTTP 200, ~35 items",
+    "saved": "livemint_markets.xml (20000 bytes)",
+    "url": "https://www.livemint.com/rss/markets"
+  },
+  {
+    "source": "RSS: Business Standard markets",
+    "status": "works",
+    "detail": "HTTP 200, ~35 items",
+    "saved": "business_standard_markets.xml (20000 bytes)",
+    "url": "https://www.business-standard.com/rss/markets-106.rss"
+  },
+  {
+    "source": "RSS: BusinessLine markets",
+    "status": "works",
+    "detail": "HTTP 200, ~60 items",
+    "saved": "businessline_markets.xml (20000 bytes)",
+    "url": "https://www.thehindubusinessline.com/markets/feeder/default.rss"
+  },
+  {
+    "source": "RSS: Google News RSS (RELIANCE)",
+    "status": "works",
+    "detail": "HTTP 200, ~100 items",
+    "saved": "google_news_rss_reliance.xml (20000 bytes)",
+    "url": "https://news.google.com/rss/search?q=Reliance+Industries+NSE&hl=en-IN&gl=IN&ceid=IN:en"
+  },
+  {
+    "source": "Regulator: RBI press releases (RSS)",
+    "status": "works",
+    "detail": "HTTP 200, 62947B, items=10",
+    "saved": "rbi_press_releases.xml (20000 bytes)",
+    "url": "https://www.rbi.org.in/pressreleases_rss.xml"
+  },
+  {
+    "source": "Regulator: RBI notifications (RSS)",
+    "status": "works",
+    "detail": "HTTP 200, 126207B, items=10",
+    "saved": "rbi_notifications.xml (20000 bytes)",
+    "url": "https://www.rbi.org.in/notifications_rss.xml"
+  },
+  {
+    "source": "Regulator: SEBI press releases page",
+    "status": "info",
+    "detail": "HTTP 200, 40899B, items=0",
+    "saved": "sebi_press_releases_page.html (20000 bytes)",
+    "url": "https://www.sebi.gov.in/sebiweb/home/HomeAction.do?doListing=yes&sid=1&ssid=6&smid=0"
+  },
+  {
+    "source": "Regulator: PIB (RSS English)",
+    "status": "works",
+    "detail": "HTTP 200, 8594B, items=20",
+    "saved": "pib.xml (8594 bytes)",
+    "url": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3"
+  }
+]

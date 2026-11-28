@@ -1,0 +1,50 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+.ruff_cache/
+
+# Data (only data/gold/ and data/seed/ are committed; see spec layout)
+data/raw/
+data/processed/
+data/*.sqlite
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Trained models (gitignored; models/README.md explains how to add)
+models/*/
+!models/README.md
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Build logs and SQLite side files
+data/*.log
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/training/
+data/reports/
+data/backups/
+data/review/
+data/staging/
+data/.seed_install
+
+# Packaged model zips (publish as release assets; models/manifest.json is committed)
+dist/

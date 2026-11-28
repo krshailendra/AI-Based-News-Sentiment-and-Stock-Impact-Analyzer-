@@ -1,0 +1,51 @@
+# docker compose up --build   ->  API :8000 (docs at /docs), dashboard :5173, worker
+# An empty `appdata` volume is filled from the committed real-data seed (data/seed/) on first start.
+services:
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    env_file:
+      - path: .env
+        required: false     # without .env the defaults apply: LLM_MOCK=1, API_KEY=dev-change-me
+    environment:
+      DATABASE_URL: sqlite:////app/data/arihant.sqlite
+      FRONTEND_ORIGIN: http://localhost:5173
+    ports: ["8000:8000"]
+    volumes:
+      - appdata:/app/data
+      - ./models:/app/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
+
+  worker:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    command: ["python", "-m", "worker"]
+    env_file:
+      - path: .env
+        required: false     # without .env the defaults apply: LLM_MOCK=1, API_KEY=dev-change-me
+    environment:
+      DATABASE_URL: sqlite:////app/data/arihant.sqlite
+    volumes:
+      - appdata:/app/data
+      - ./models:/app/models
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+        VITE_API_KEY: ${API_KEY:-dev-change-me}
+        VITE_USER_ID: demo
+    ports: ["5173:5173"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  appdata:

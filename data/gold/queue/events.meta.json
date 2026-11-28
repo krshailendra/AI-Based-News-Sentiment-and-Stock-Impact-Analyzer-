@@ -1,0 +1,11 @@
+{
+ "task": "events",
+ "items": 450,
+ "built_at": "2026-11-27T23:29:22.475043+00:00",
+ "sampling": "300 filings + 150 media/regulator documents, each stratified by rule type (min 8/type) + random fill",
+ "seed": 20240101,
+ "split": {
+  "dev": 211,
+  "test": 239
+ }
+}

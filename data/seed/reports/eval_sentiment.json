@@ -1,0 +1,217 @@
+{
+ "task": "sentiment",
+ "split": "test",
+ "n": 145,
+ "prelabel_acceptance": 0.0207,
+ "cascade": {
+  "method": "model entity_sentiment_v1",
+  "n": 145,
+  "macro_f1": 0.6004,
+  "ci95": [
+   0.4956,
+   0.6898
+  ],
+  "accuracy": 0.6621,
+  "per_class": {
+   "negative": {
+    "precision": 0.3889,
+    "recall": 0.4667,
+    "f1": 0.4242,
+    "n": 15
+   },
+   "neutral": {
+    "precision": 0.7436,
+    "recall": 0.6667,
+    "f1": 0.703,
+    "n": 87
+   },
+   "positive": {
+    "precision": 0.6327,
+    "recall": 0.7209,
+    "f1": 0.6739,
+    "n": 43
+   }
+  },
+  "by_source": {
+   "google_news": {
+    "n": 47,
+    "macro_f1": 0.5371
+   },
+   "nse_announcement": {
+    "n": 86,
+    "macro_f1": 0.6323
+   },
+   "rss": {
+    "n": 12,
+    "macro_f1": 0.2667
+   }
+  },
+  "confusion": {
+   "labels": [
+    "negative",
+    "neutral",
+    "positive"
+   ],
+   "matrix": [
+    [
+     7,
+     8,
+     0
+    ],
+    [
+     11,
+     58,
+     18
+    ],
+    [
+     0,
+     12,
+     31
+    ]
+   ]
+  },
+  "ece": 0.097,
+  "calibrated": true
+ },
+ "llm_prelabel": {
+  "method": "llm teacher (pre-label)",
+  "n": 145,
+  "macro_f1": 0.2769,
+  "ci95": [
+   0.237,
+   0.3221
+  ],
+  "accuracy": 0.6,
+  "per_class": {
+   "negative": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "n": 15
+   },
+   "neutral": {
+    "precision": 0.6028,
+    "recall": 0.977,
+    "f1": 0.7456,
+    "n": 87
+   },
+   "positive": {
+    "precision": 0.5,
+    "recall": 0.0465,
+    "f1": 0.0851,
+    "n": 43
+   }
+  },
+  "by_source": {
+   "google_news": {
+    "n": 47,
+    "macro_f1": 0.2315
+   },
+   "nse_announcement": {
+    "n": 86,
+    "macro_f1": 0.3098
+   },
+   "rss": {
+    "n": 12,
+    "macro_f1": 0.1961
+   }
+  },
+  "confusion": {
+   "labels": [
+    "negative",
+    "neutral",
+    "positive"
+   ],
+   "matrix": [
+    [
+     0,
+     15,
+     0
+    ],
+    [
+     0,
+     85,
+     2
+    ],
+    [
+     0,
+     41,
+     2
+    ]
+   ]
+  }
+ },
+ "majority_baseline": {
+  "method": "always the most common gold label",
+  "n": 145,
+  "macro_f1": 0.25,
+  "ci95": [
+   0.2273,
+   0.2689
+  ],
+  "accuracy": 0.6,
+  "per_class": {
+   "negative": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "n": 15
+   },
+   "neutral": {
+    "precision": 0.6,
+    "recall": 1.0,
+    "f1": 0.75,
+    "n": 87
+   },
+   "positive": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "n": 43
+   }
+  },
+  "by_source": {
+   "google_news": {
+    "n": 47,
+    "macro_f1": 0.2315
+   },
+   "nse_announcement": {
+    "n": 86,
+    "macro_f1": 0.2657
+   },
+   "rss": {
+    "n": 12,
+    "macro_f1": 0.1961
+   }
+  },
+  "confusion": {
+   "labels": [
+    "negative",
+    "neutral",
+    "positive"
+   ],
+   "matrix": [
+    [
+     0,
+     15,
+     0
+    ],
+    [
+     0,
+     87,
+     0
+    ],
+    [
+     0,
+     43,
+     0
+    ]
+   ]
+  }
+ },
+ "generated_at": "2026-11-28T07:10:06+00:00",
+ "annotators": {
+  "llm-annotator (AI annotator)": 300
+ },
+ "gold_note": "Reference labels by an AI annotator (a large language model), blind to the system's predictions, not human-verified. Treat as an independent second opinion, not ground truth; a human spot-check of a sample is recommended."
+}

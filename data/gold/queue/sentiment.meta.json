@@ -1,0 +1,11 @@
+{
+ "task": "sentiment",
+ "items": 300,
+ "built_at": "2026-11-27T23:01:04.955869+00:00",
+ "sampling": "190 (filing, filer) pairs stratified by event type + 110 random (media/regulator document, linked company) pairs",
+ "seed": 20240101,
+ "split": {
+  "dev": 153,
+  "test": 147
+ }
+}

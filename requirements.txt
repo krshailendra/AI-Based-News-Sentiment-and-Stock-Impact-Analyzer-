@@ -1,0 +1,44 @@
+# Pinned to versions verified to install on Python 3.13 (2026-11-27).
+# Each later addition carries a one-line reason in its commit.
+
+# API (Phase 8; one env serves all phases)
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+pydantic==2.14.4
+pydantic-settings==2.16.3        # typed config from .env
+SQLAlchemy==2.1.9
+alembic==1.20.1                  # schema migrations from Phase 1 onward
+
+# HTTP / ingestion
+httpx==0.29.0
+pymupdf==2.2                     # PDF text extraction for filing attachments (spec 5)
+
+# Models on CPU (spec 5): story-fusion embeddings and the Kaggle-trained classifiers
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0+cpu                # CPU-only build; inference only (training happens on Kaggle/Colab)
+transformers==5.24.1             # loads the exported DeBERTa-v3 models
+sentencepiece==0.2.3             # DeBERTa-v3 tokenizer
+sentence-transformers==6.3.0     # BAAI/bge-small-en-v1.5 embeddings for fusion and semantic search
+
+# Entity linking (spec 5)
+pyahocorasick==2.3.1             # multi-pattern alias matching over ~22k aliases
+rapidfuzz==3.14.6                # fuzzy match for near-miss company names
+
+# Data / analytics
+pandas==3.1.1
+pyarrow==26.0.1                  # Parquet read/write
+duckdb==2.0.1                    # SQL over Parquet; API opens it read-only
+numpy==2.5.5
+
+# Impact model + live worker (Phase 7)
+lightgbm==4.7.0                  # impact model on CPU (spec 6.9)
+scikit-learn==1.9.1              # isotonic calibration, logistic baseline, metrics
+APScheduler==3.11.3              # in-process scheduler for the worker (spec 6.10)
+
+# LLM (Phase 4+)
+groq==1.7.0                      # official Groq SDK; model ids come from models.list()
+python-dotenv==1.2.4
+
+# Tests / tooling
+pytest==9.2.0
+ruff==0.17.6
