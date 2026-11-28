@@ -29,7 +29,7 @@ Reads NSE and BSE corporate announcements, Indian financial news and RBI/SEBI re
 
 ## Live demo
 
-**https://news-impact-analyzer.onrender.com** is an **online snapshot** on free hosting. API docs are at `/docs`; send the header `X-API-Key: public-demo`. A walkthrough of the watchlist feature in the full version: [docs/media/watchlists_demo.mp4](docs/media/watchlists_demo.mp4).
+**https://news-impact-analyzer.onrender.com** is an **online snapshot** on free hosting. API docs are at `/docs`; send the header `X-API-Key: public-demo`. **Narrated walkthrough of the full version (4 min 22 s):** [docs/media/demo.mp4](docs/media/demo.mp4). Re-record it with `python scripts/record_demo.py` (see the script header).
 
 Free hosting gives 512 MB of memory. The full app needs about 3 GB: two transformer models, the embedding model, and the live worker's price data. So the hosted copy serves a real snapshot of the full pipeline's output. That snapshot covers every document and story since 1 Nov 2026 and every story behind a demo alert, plus prices, event studies, evaluation results and the glossary. All of it was produced by the full system with the trained models.
 
