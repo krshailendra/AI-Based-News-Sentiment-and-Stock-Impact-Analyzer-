@@ -15,7 +15,7 @@ Reads NSE and BSE corporate announcements, Indian financial news and RBI/SEBI re
 - Story fusion across filings, news and regulator releases, with an after-the-fact coverage label: filing only, media only, or both (and which came first).
 - An impact model (LightGBM + isotonic) on a time split, against baselines. Plus "similar past stories" evidence on each alert.
 - Alerts for watchlists of stocks or sectors: a dashboard feed and signed webhooks with retries. Explanation numbers are always inserted by code.
-- **Watchlists drive the alert feed.** Each user follows stocks or sectors with their own relevance and confidence thresholds. Adding a stock back-fills its alerts from the last 30 days within seconds, and webhooks push new alerts, signed. Video walkthrough: [docs/media/watchlists_demo.mp4](docs/media/watchlists_demo.mp4) (re-record with `python scripts/record_watchlist_demo.py`).
+- **Watchlists drive the alert feed.** Each user follows stocks or sectors with their own relevance and confidence thresholds. Adding a stock back-fills its alerts from the last 30 days within seconds, and webhooks push new alerts, signed. Video walkthrough: https://youtu.be/Ntw7dXhtBf4
 - Hybrid search (SQLite FTS5 + bge-small embeddings, merged by reciprocal rank fusion) with filters. Results come newest first by default. In semantic and hybrid modes, only close semantic matches (within 0.08 cosine of the best, top 50) are kept before re-ordering by date, so old exact hits don't get buried under recent weak ones. "Best match" (`sort=relevance`) restores pure relevance order.
 - **Help & glossary** (`/glossary`): about 80 terms in plain language for readers without a finance background, such as n, CAR, 95% CI, SUE, relevance, confidence, "no edge" and "outside Nifty 500". Dotted-underlined terms across the dashboard show a one-line meaning on hover and link to their entry.
 - **News Pulse** home dashboard. It has:
@@ -29,7 +29,7 @@ Reads NSE and BSE corporate announcements, Indian financial news and RBI/SEBI re
 
 ## Live demo
 
-**https://news-impact-analyzer.onrender.com** is an **online snapshot** on free hosting. API docs are at `/docs`; send the header `X-API-Key: public-demo`. **Narrated walkthrough of the full version (4 min 22 s):** [docs/media/demo.mp4](docs/media/demo.mp4). Re-record it with `python scripts/record_demo.py` (see the script header).
+**https://news-impact-analyzer.onrender.com** is an **online snapshot** on free hosting. API docs are at `/docs`; send the header `X-API-Key: public-demo`. **Narrated walkthrough of the full version (4 min 22 s):** (https://youtu.be/Ntw7dXhtBf4)
 
 Free hosting gives 512 MB of memory. The full app needs about 3 GB: two transformer models, the embedding model, and the live worker's price data. So the hosted copy serves a real snapshot of the full pipeline's output. That snapshot covers every document and story since 1 Nov 2026 and every story behind a demo alert, plus prices, event studies, evaluation results and the glossary. All of it was produced by the full system with the trained models.
 
