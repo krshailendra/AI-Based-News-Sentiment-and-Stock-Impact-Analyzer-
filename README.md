@@ -1,4 +1,4 @@
-# News Impact Analyzer
+# News Sentiment and Stock Impact Analyzer
 
 Reads NSE and BSE corporate announcements, Indian financial news and RBI/SEBI releases. Groups them into stories, finds the companies, sectors and events in them, and scores sentiment. Measures how stocks moved after similar past stories, and sends stock-wise alerts with relevance and confidence scores. Built for Arihant Capital's Project 4 assignment (AI-based news sentiment and stock impact analyser).
 
